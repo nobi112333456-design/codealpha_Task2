@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus — Social Media</title>
+  <meta name="description" content="Nexus — Connect, share, and explore your world. A modern mini social media platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- App Shell -->
+  <div id="app">
+    <!-- Auth Pages -->
+    <div id="page-auth" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-logo">N</div>
+          <h1 class="brand-name">Nexus</h1>
+          <p class="brand-tagline">Connect with the world</p>
+        </div>
+        <div class="auth-card glass">
+          <div class="auth-tabs">
+            <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+            <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Sign Up</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" placeholder="your_username" autocomplete="username" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required />
+            </div>
+            <div id="login-error" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="form-register" class="auth-form hidden" onsubmit="handleRegister(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input type="text" id="reg-username" placeholder="cool_user123" required minlength="3" maxlength="20" />
+              </div>
+              <div class="form-group">
+                <label for="reg-display">Display Name</label>
+                <input type="text" id="reg-display" placeholder="Cool User" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-bio">Bio <span class="optional">(optional)</span></label>
+              <textarea id="reg-bio" placeholder="Tell the world about yourself..." rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            </div>
+            <div id="reg-error" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="reg-btn">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Layout -->
+    <div id="page-app" class="page hidden">
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar" class="sidebar glass">
+        <div class="sidebar-brand">
+          <div class="brand-logo-sm">N</div>
+          <span class="brand-name-sm">Nexus</span>
+        </div>
+        <div class="nav-links">
+          <a href="#/feed" class="nav-link" id="nav-feed" onclick="navigate('/feed')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Feed</span>
+          </a>
+          <a href="#/explore" class="nav-link" id="nav-explore" onclick="navigate('/explore')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span>Explore</span>
+          </a>
+          <a href="#/profile" class="nav-link" id="nav-profile" onclick="navigate('/profile')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </a>
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-mini" id="sidebar-user">
+            <div class="avatar avatar-sm" id="sidebar-avatar"></div>
+            <div class="user-mini-info">
+              <span class="user-mini-name" id="sidebar-name"></span>
+              <span class="user-mini-handle" id="sidebar-handle"></span>
+            </div>
+          </div>
+          <button class="btn-icon logout-btn" onclick="handleLogout()" title="Logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Bottom Bar -->
+      <nav class="mobile-bar glass">
+        <a href="#/feed" class="mobile-link" id="mob-feed" onclick="navigate('/feed')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </a>
+        <button class="mobile-post-btn" onclick="openPostModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <a href="#/explore" class="mobile-link" id="mob-explore" onclick="navigate('/explore')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </a>
+        <a href="#/profile" class="mobile-link" id="mob-profile" onclick="navigate('/profile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      </nav>
+
+      <!-- Main Content -->
+      <main id="main-content" class="main-content">
+        <!-- Feed Page -->
+        <div id="page-feed" class="content-page hidden">
+          <div class="page-header">
+            <h2>Feed</h2>
+            <button class="btn btn-primary btn-sm" onclick="openPostModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Post
+            </button>
+          </div>
+          <div id="feed-posts" class="posts-list"></div>
+        </div>
+
+        <!-- Explore Page -->
+        <div id="page-explore" class="content-page hidden">
+          <div class="page-header">
+            <h2>Explore</h2>
+          </div>
+          <div class="search-bar-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search people..." oninput="handleSearch(this.value)" />
+          </div>
+          <div id="search-results" class="user-list hidden"></div>
+          <div id="explore-posts" class="posts-list"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="page-profile" class="content-page hidden">
+          <div id="profile-content"></div>
+        </div>
+
+        <!-- Post Detail Page -->
+        <div id="page-post" class="content-page hidden">
+          <div class="page-header">
+            <button class="btn-icon" onclick="history.back()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2>Post</h2>
+          </div>
+          <div id="post-detail-content"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Post Modal -->
+  <div id="modal-post" class="modal-overlay hidden" onclick="closePostModalOutside(event)">
+    <div class="modal glass" id="post-modal-inner">
+      <div class="modal-header">
+        <h3>Create Post</h3>
+        <button class="btn-icon" onclick="closePostModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-post" onsubmit="handleCreatePost(event)">
+        <div class="modal-user-row">
+          <div class="avatar avatar-md" id="post-modal-avatar"></div>
+          <textarea id="post-content" placeholder="What's on your mind?" maxlength="500" rows="4" oninput="updateCharCount(this)" required></textarea>
+        </div>
+        <div class="form-group">
+          <input type="url" id="post-image-url" placeholder="Image URL (optional)" />
+        </div>
+        <div class="modal-footer">
+          <span id="char-count" class="char-count">500</span>
+          <button type="submit" class="btn btn-primary" id="post-submit-btn">Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/feed.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/post.js"></script>
+</body>
+</html>
